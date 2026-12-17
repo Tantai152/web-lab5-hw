@@ -1,0 +1,112 @@
+:root {
+  --reel-bg: #0b0c10;
+  --text: #c5c6c7;
+  --accent: #66fcf1;
+  --hud-bg: rgba(0, 0, 0, 0.6);
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--reel-bg);
+  color: var(--text);
+}
+
+#root {
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+  scrollbar-width: none;
+}
+
+.reel {
+  height: 100dvh;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.reel video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Pure CSS marquee — no JS ticker dependency. */
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  position: absolute;
+  bottom: 2rem;
+  left: 0;
+  right: 0;
+  padding: 0 1rem;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.marquee track {
+  display: inline-block;
+  animation: marquee 12s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Telemetry HUD overlay (recoil readout: fps, verticalRecoilDeg, syncOffsetMs). */
+.telemetry-hud {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--hud-bg);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: var(--accent);
+  pointer-events: none;
+}
+
+.telemetry-hud div {
+  margin: 0.25rem 0;
+}
+
+/* Accessible buttons — WCAG 2.2 AA, >=44x44px touch target. */
+button.endorse,
+button.mute {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  color: var(--reel-bg);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.endorse[aria-pressed='true'],
+button.mute[aria-pressed='true'] {
+  opacity: 0.7;
+}
+
+button.endorse:focus-visible,
+button.mute:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
