@@ -1,0 +1,93 @@
+export const EVIDENCE_TELEMETRY = [
+  {
+    _id: 'ev-himass-001',
+    title: 'Himass — Sept 23 Group Stage Ban Clip',
+    player: 'Himass',
+    stage: 'Group Stage',
+    banTimelineDate: new Date('2026-09-23T14:30:00Z'),
+    telemetry: {
+      fps: 59.8,
+      verticalRecoilDeg: 2.5,
+      syncOffsetMs: 0,
+    },
+    endorsements: 0,
+  },
+  {
+    _id: 'ev-himass-002',
+    title: 'Himass — Sept 23 Quarterfinals Ban Clip',
+    player: 'Himass',
+    stage: 'Quarterfinals',
+    banTimelineDate: new Date('2026-09-23T18:15:00Z'),
+    telemetry: {
+      fps: 60.0,
+      verticalRecoilDeg: 3.1,
+      syncOffsetMs: -12,
+    },
+    endorsements: 0,
+  },
+  {
+    _id: 'ev-tanvuu-001',
+    title: 'TanVuu — Sept 23 Group Stage Ban Clip',
+    player: 'TanVuu',
+    stage: 'Group Stage',
+    banTimelineDate: new Date('2026-09-23T15:45:00Z'),
+    telemetry: {
+      fps: 59.5,
+      verticalRecoilDeg: 1.8,
+      syncOffsetMs: 8,
+    },
+    endorsements: 0,
+  },
+  {
+    _id: 'ev-tanvuu-002',
+    title: 'TanVuu — Sept 23 Semifinals Ban Clip',
+    player: 'TanVuu',
+    stage: 'Semifinals',
+    banTimelineDate: new Date('2026-09-23T20:00:00Z'),
+    telemetry: {
+      fps: 60.0,
+      verticalRecoilDeg: 2.2,
+      syncOffsetMs: -5,
+    },
+    endorsements: 0,
+  },
+];
+
+export const BAN_TIMELINE_COMPARISONS = [
+  {
+    matchId: 'match-himass-gs-001',
+    player: 'Himass',
+    stage: 'Group Stage',
+    serverBanTimestamp: '2026-09-23T14:30:00.000Z',
+    handcamProofTimestamp: '2026-09-23T14:29:59.850Z',
+    deltaMs: -150,
+    verified: true,
+  },
+  {
+    matchId: 'match-himass-qf-001',
+    player: 'Himass',
+    stage: 'Quarterfinals',
+    serverBanTimestamp: '2026-09-23T18:15:00.000Z',
+    handcamProofTimestamp: '2026-09-23T18:14:59.920Z',
+    deltaMs: -80,
+    verified: true,
+  },
+  {
+    matchId: 'match-tanvuu-gs-001',
+    player: 'TanVuu',
+    stage: 'Group Stage',
+    serverBanTimestamp: '2026-09-23T15:45:00.000Z',
+    handcamProofTimestamp: '2026-09-23T15:44:59.980Z',
+    deltaMs: -20,
+    verified: true,
+  },
+  {
+    matchId: 'match-tanvuu-sf-001',
+    player: 'TanVuu',
+    stage: 'Semifinals',
+    serverBanTimestamp: '2026-09-23T20:00:00.000Z',
+    handcamProofTimestamp: '2026-09-23T19:59:59.600Z',
+    deltaMs: -400,
+    verified: false,
+  },
+];
