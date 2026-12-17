@@ -1,4 +1,5 @@
 const TOOLS = new Map();
+let interactionHandler = null;
 
 /**
  * Polyfill for navigator.modelContext when the browser doesn't expose it natively.
@@ -36,11 +37,18 @@ const modelContextPolyfill = {
     return await tool.execute(args);
   },
 
+  setInteractionHandler(handler) {
+    interactionHandler = handler;
+  },
+
   async requestUserInteraction(options) {
     if (!options || !options.type) {
       throw new Error('requestUserInteraction requires { type, prompt }');
     }
     if (options.type === 'confirm') {
+      if (interactionHandler) {
+        return await interactionHandler(options);
+      }
       const confirmed = window.confirm(options.prompt || 'Confirm this action?');
       if (!confirmed) {
         throw new Error('Action canceled by user');
