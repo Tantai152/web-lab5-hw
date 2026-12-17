@@ -1,0 +1,58 @@
+export const FALLBACK_REELS = [
+  {
+    _id: 'reel-himass-001',
+    title: 'Himass — Sept 23 Ban Clip (Group Stage)',
+    player: 'Himass',
+    stage: 'Group Stage',
+    banTimelineDate: new Date('2026-09-23T14:30:00Z'),
+    videoUrl: '',
+    telemetry: {
+      fps: 60,
+      verticalRecoilDeg: 2.5,
+      syncOffsetMs: 0,
+    },
+    endorsements: 0,
+  },
+  {
+    _id: 'reel-himass-002',
+    title: 'Himass — Sept 23 Ban Clip (Quarterfinals)',
+    player: 'Himass',
+    stage: 'Quarterfinals',
+    banTimelineDate: new Date('2026-09-23T18:15:00Z'),
+    videoUrl: '',
+    telemetry: {
+      fps: 60,
+      verticalRecoilDeg: 3.1,
+      syncOffsetMs: -12,
+    },
+    endorsements: 0,
+  },
+  {
+    _id: 'reel-tanvuu-001',
+    title: 'TanVuu — Sept 23 Ban Clip (Group Stage)',
+    player: 'TanVuu',
+    stage: 'Group Stage',
+    banTimelineDate: new Date('2026-09-23T15:45:00Z'),
+    videoUrl: '',
+    telemetry: {
+      fps: 60,
+      verticalRecoilDeg: 1.8,
+      syncOffsetMs: 8,
+    },
+    endorsements: 0,
+  },
+  {
+    _id: 'reel-tanvuu-002',
+    title: 'TanVuu — Sept 23 Ban Clip (Semifinals)',
+    player: 'TanVuu',
+    stage: 'Semifinals',
+    banTimelineDate: new Date('2026-09-23T20:00:00Z'),
+    videoUrl: '',
+    telemetry: {
+      fps: 60,
+      verticalRecoilDeg: 2.2,
+      syncOffsetMs: -5,
+    },
+    endorsements: 0,
+  },
+];
