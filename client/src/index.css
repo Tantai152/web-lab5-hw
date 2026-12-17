@@ -1,0 +1,156 @@
+/* Chat layout with container query for adaptive drawer */
+.chat-layout {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+/* Touch targets — WCAG 2.2 AA >= 44x44px */
+button,
+button.drawer-toggle,
+button.room-switch,
+button.send-button,
+button.sign-in-button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Message bubbles — high contrast WCAG 2.2 AA (>= 4.5:1) */
+.message-bubble {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  line-height: 1.5;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+/* appeal-hub — #JusticeForHimassTanVuu */
+.appeal-hub .message-bubble {
+  background: #1a1a2e;
+  color: #e0e0e0;
+  border: 2px solid #4ade80;
+}
+
+.appeal-hub .message-bubble.me {
+  background: #4ade80;
+  color: #000000;
+}
+
+/* hen-ho-khong-yeu — tactical room */
+.hen-ho-khong-yeu .message-bubble {
+  background: #0d1b2a;
+  color: #e0e0e0;
+  border: 2px solid #38bdf8;
+}
+
+.hen-ho-khong-yeu .message-bubble.me {
+  background: #38bdf8;
+  color: #000000;
+}
+
+/* Connection status */
+.connection-status {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.connection-status.active {
+  background: #dcfce7;
+  color: #166534;
+  border: 2px solid #22c55e;
+}
+
+.connection-status.inactive {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 2px solid #ef4444;
+}
+
+/* Room drawer — adaptive at 600px via container query */
+.drawer-toggle {
+  background: #3b82f6;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.drawer-toggle:hover {
+  background: #2563eb;
+}
+
+.room-switch {
+  background: #ffffff;
+  color: #111827;
+  border: 2px solid #e5e773;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  margin: 0.25rem 0;
+}
+
+.room-switch.active {
+  background: #e5e73b;
+  border-color: #ca8a04;
+}
+
+.room-switch:hover {
+  background: #f3f4f6;
+}
+
+/* Adaptive drawer rules — container query at 600px */
+@container (max-width: 600px) {
+  .room-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .room-drawer[data-open="true"] {
+    transform: translateX(0);
+  }
+
+  .chat-layout > main {
+    margin-left: 0;
+  }
+}
+
+/* Desktop layout — drawer stays open */
+@container (min-width: 601px) {
+  .room-drawer {
+    position: relative;
+    transform: none;
+    width: 320px;
+  }
+
+  .chat-layout > main {
+    margin-left: 0;
+    flex: 1;
+  }
+}
+
+/* Utility */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
