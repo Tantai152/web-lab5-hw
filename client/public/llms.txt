@@ -1,0 +1,65 @@
+# WebMCP Agent Discovery — #JusticeForHimassTanVuu Telemetry Copilot
+# Machine-readable tool registry for browser agents (W3C WebMCP 2026)
+
+## Tools
+
+### queryEvidenceTelemetry
+- Description: Returns FPS stability, vertical weapon recoil, and desync telemetry metrics for Himass & TanVuu Sept 23, 2026 ban timeline clips.
+- readOnlyHint: true
+- inputSchema:
+  - type: object
+  - properties:
+    - player: { type: string, enum: ["Himass", "TanVuu", "All"], description: "Filter by player tag" }
+    - stage: { type: string, description: "Filter by tournament stage" }
+    - date: { type: string, format: "date", description: "Ban timeline date filter" }
+  - required: []
+- outputSchema:
+  - type: array
+  - items:
+    - type: object
+    - properties:
+      - _id: string
+      - title: string
+      - player: string
+      - stage: string
+      - banTimelineDate: string
+      - telemetry: { fps: number, verticalRecoilDeg: number, syncOffsetMs: number }
+      - endorsements: number
+
+### compareBanTimeline
+- Description: Compares official server ban log timestamps against 60fps handcam POV proof for Sept 23, 2026 matches.
+- readOnlyHint: true
+- inputSchema:
+  - type: object
+  - properties:
+    - matchId: { type: string, description: "Match identifier to compare" }
+    - player: { type: string, enum: ["Himass", "TanVuu"], description: "Player whose ban timeline to verify" }
+  - required: ["matchId"]
+- outputSchema:
+  - type: object
+  - properties:
+    - matchId: string
+    - serverBanTimestamp: string
+    - handcamProofTimestamp: string
+    - deltaMs: number
+    - verified: boolean
+
+### draftCommunityAppeal
+- Description: Drafts a community appeal for a banned player clip. MUTATING tool — requires Human-in-the-Loop confirmation before execution.
+- readOnlyHint: false
+- inputSchema:
+  - type: object
+  - properties:
+    - reelId: { type: string, description: "Target reel ID to appeal" }
+    - appealText: { type: string, minLength: 1, maxLength: 1000, description: "Appeal justification text" }
+    - voterHash: { type: string, description: "Hashed voter identity for idempotency" }
+  - required: ["reelId", "appealText", "voterHash"]
+- humanInTheLoop: true
+- confirmationPrompt: "Confirm drafting community appeal for reel {reelId}?"
+- sideEffects: creates appeal draft record, increments appeal counter
+
+## Human-in-the-Loop Rules
+- All write tools (`readOnlyHint: false`) MUST call `navigator.modelContext.requestUserInteraction({ type: 'confirm', prompt: ... })` before committing state changes.
+- If the user denies confirmation, throw `Error('Action canceled by user')`.
+- No silent mutations: every state-changing tool call must surface an explicit consent UI.
+- Read-only tools (`readOnlyHint: true`) may execute without consent but must still validate inputs via Zod.
