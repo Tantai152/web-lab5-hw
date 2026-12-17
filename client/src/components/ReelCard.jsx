@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 
-export default function ReelCard({ reel }) {
+export default function ReelCard({ reel, onEndorse }) {
   const videoRef = useRef(null);
   const [endorsePressed, setEndorsePressed] = useState(false);
   const [mutePressed, setMutePressed] = useState(false);
@@ -27,7 +27,9 @@ export default function ReelCard({ reel }) {
     return () => observer.disconnect();
   }, [handleIntersection]);
 
-  const handleEndorse = () => setEndorsePressed((p) => !p);
+  const handleEndorse = () => {
+    onEndorse?.();
+  };
 
   const handleMute = () => {
     setMutePressed((m) => {
